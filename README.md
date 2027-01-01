@@ -11,7 +11,7 @@ TubeFlow is a simple Android client for watching, streaming and downloading publ
 - **Home feed** — recommendations built from recent watch history and search history, with a configurable fallback search query, pull-to-refresh and on-device feed caching.
 - **Continue watching** — recently played videos with accurated saved playback progress.
 - **Search** — YouTube search, suggestions, recent-search history, and direct handling of pasted video, Shorts, playlist and channel links.
-- **Shorts** — dedicated vertical Shorts feed using real yt-dlp extraction (Shorts are excluded from the mini player).
+- **Shorts**(*BETA*) — dedicated vertical Shorts feed using real yt-dlp extraction (Shorts are excluded from the mini player).
 - **Player** — Media3 ExoPlayer playback for progressive, HLS, DASH and audio-only streams; quality selection, audio-only mode, autoplay, fullscreen, Up Next, description, like/comment counts and read-only comments sheet.
 - **Channel pages** — channel header and paginated channel videos.
 - **Offline downloads** — download video or audio-only files to `Android/media/com.tubeflow.app/video`, with progress, cancel/delete, and offline playback from the Downloads tab.
