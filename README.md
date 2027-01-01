@@ -1,8 +1,8 @@
 # TubeFlow
 
-TubeFlow is a personal Android client for watching, streaming and downloading public YouTube videos, Shorts, channels and playlists. It runs the real **yt-dlp** extraction engine on-device through an embedded Python runtime and plays media with **AndroidX Media3 ExoPlayer**. The UI is built with Kotlin, XML Views and Material 3 (no Jetpack Compose).
+TubeFlow is a simple Android client for watching, streaming and downloading public YouTube videos, Shorts, channels and playlists. It runs the real **yt-dlp** extraction engine on-device through an embedded Python runtime and plays media with **AndroidX Media3 ExoPlayer**. The UI is built with Kotlin, XML Views and Material 3 (no Jetpack Compose).
 
-> TubeFlow is an independent project and is not affiliated with, endorsed by or sponsored by YouTube or Google.
+> TubeFlow is an independent project and is not affiliated with, endorsed by or sponsored by YouTube or Google. There's no **"Sign in"** button.
 
 ---
 
@@ -25,9 +25,9 @@ TubeFlow is a personal Android client for watching, streaming and downloading pu
   - Custom app background photo with optional full-screen blur and theme-tinted scrim.
   - **Liquid glass UI** — glass cards and floating navigation use a RenderNode/RenderEffect + AGSL shader pipeline (frosted blur, 1.5× saturation, rim displacement bulge with chromatic fringe, tint gradient and rim highlight). Cards are glass only when a background image is applied and Liquid glass is enabled; otherwise they fall back to outlined boxes. The navigation bar stays glass, with a draggable selected-tab lens that follows the finger at 80% catch-up speed and drops onto the nearest tab on release.
 - **Settings categories** — Appearance, Playback, Home feed, Extraction engine, Cookies and Credits.
-- **Cookie support**(*OPTIONAL*) — import/remove a Netscape-format `cookies.txt` for content you are entitled to view. Cookies and request headers are never logged or displayed.
+- **Cookie support**(*OPTIONAL*) — import/remove a Netscape-format (for example `cookies.txt`) for content you are entitled to view. Cookies and request headers are never logged, or displayed.
 - **Credits** — GitHub profile/social links loaded from a public GitHub profile.
-- **No ads, analytics or telemetry.**
+- **No ads, analytics or telemetry.**: Because yt-dlp extract the exactly video stream, so there's **no ads**. This application's source code has exactly **NO** line showing the data users search going somewhere except yt-dlp uses it to load recommendation for users.
 
 ---
 
@@ -47,7 +47,7 @@ TubeFlow is a personal Android client for watching, streaming and downloading pu
 | ABI | `arm64-v8a` only |
 | Package | `com.tubeflow.app` |
 
-yt-dlp and yt-dlp-ejs run on-device. A JavaScript runtime such as Node.js or Deno can be provided for yt-dlp-ejs; the app does not bypass DRM or access controls.
+yt-dlp and yt-dlp-ejs run on-device. No need to add something else.
 
 ---
 
@@ -185,6 +185,12 @@ No location, contacts, camera or microphone permissions are requested.
 - Cookies are **OPTIONAL** and no needs to import. So don't import in unless you can't access any videos.
 - Content that requires access you do not have is rejected with an explanatory error.
 - Downloads and playback depend on the source content being publicly accessible and on yt-dlp/youtube support; failures are surfaced as structured errors.
+
+---
+
+## Warning
+
+- **Short**, which is beta, and useless, this one in the future will be delete or keep with improvement, so stay patient for update
 
 ---
 
