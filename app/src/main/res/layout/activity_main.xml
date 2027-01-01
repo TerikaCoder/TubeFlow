@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <ImageView
+        android:id="@+id/app_background_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/app_background_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph" />
+
+    <!-- Compact floating icon-only pill navigation bar -->
+    <com.tubeflow.app.ui.widget.GlassCardView
+        android:id="@+id/bottom_nav_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="10dp"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="0dp"
+        app:strokeColor="?attr/colorOutline"
+        app:strokeWidth="1dp">
+
+        <com.tubeflow.app.ui.widget.LiquidNavBar
+            android:id="@+id/bottom_navigation_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <com.tubeflow.app.ui.widget.GlassCardView
+                android:id="@+id/nav_indicator"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center_vertical"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp" />
+
+            <LinearLayout
+                android:id="@+id/bottom_navigation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="4dp">
+
+            <ImageButton
+                android:id="@+id/nav_home_button"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_nav_item"
+                android:contentDescription="@string/nav_home"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_home"
+                app:tint="@color/bottom_nav_icon_color" />
+            <ImageButton
+                android:id="@+id/nav_search_button"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_nav_item"
+                android:contentDescription="@string/nav_search"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_search"
+                app:tint="@color/bottom_nav_icon_color" />
+            <ImageButton
+                android:id="@+id/nav_shorts_button"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_nav_item"
+                android:contentDescription="@string/nav_shorts"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_shorts"
+                app:tint="@color/bottom_nav_icon_color" />
+            <ImageButton
+                android:id="@+id/nav_downloads_button"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_nav_item"
+                android:contentDescription="@string/nav_downloads"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_download"
+                app:tint="@color/bottom_nav_icon_color" />
+            <ImageButton
+                android:id="@+id/nav_history_button"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_nav_item"
+                android:contentDescription="@string/nav_history"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_history"
+                app:tint="@color/bottom_nav_icon_color" />
+            <ImageButton
+                android:id="@+id/nav_settings_button"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_nav_item"
+                android:contentDescription="@string/nav_settings"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_settings"
+                app:tint="@color/bottom_nav_icon_color" />
+            </LinearLayout>
+        </com.tubeflow.app.ui.widget.LiquidNavBar>
+    </com.tubeflow.app.ui.widget.GlassCardView>
+
+    <!-- Compact mini player pill shown above the navigation pill while playback is active -->
+    <com.tubeflow.app.ui.widget.GlassCardView
+        android:id="@+id/mini_player_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="72dp"
+        android:clickable="true"
+        android:contentDescription="@string/mini_player_swipe_hint"
+        android:focusable="true"
+        android:visibility="gone"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="0dp"
+        app:strokeColor="?attr/colorOutline"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="6dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.TubeFlow.Card.Thumb"
+                android:layout_width="78dp"
+                android:layout_height="46dp"
+                app:cardCornerRadius="10dp">
+
+                <ImageView
+                    android:id="@+id/mini_player_thumbnail"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/video_thumbnail_cd"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_play_placeholder" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/mini_player_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="?attr/textAppearanceTitleSmall"
+                    android:textColor="?attr/colorOnSurface" />
+
+                <TextView
+                    android:id="@+id/mini_player_channel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/mini_player_toggle"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/mini_player_pause"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_pause"
+                app:tint="?attr/colorOnSurface" />
+        </LinearLayout>
+    </com.tubeflow.app.ui.widget.GlassCardView>
+</FrameLayout>

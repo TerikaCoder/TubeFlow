@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/shorts_pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Title overlay (video surface stays edge-to-edge black) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:shadowColor="#99000000"
+        android:shadowDy="2"
+        android:shadowRadius="6"
+        android:text="@string/shorts_title"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="#FFFFFFFF" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/shorts_loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        app:indicatorColor="#FFFFFFFF" />
+
+    <LinearLayout
+        android:id="@+id/shorts_state_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_shorts"
+            android:tint="?attr/colorPrimary" />
+
+        <TextView
+            android:id="@+id/shorts_state_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/shorts_empty"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="#FFFFFFFF" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/shorts_retry_button"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/shorts_retry"
+            app:icon="@drawable/ic_refresh"
+            app:iconTint="?attr/colorOnSecondaryContainer" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.tubeflow.app.ui.home.HomeFragment"
+        android:label="@string/nav_home" />
+    <fragment
+        android:id="@+id/nav_search"
+        android:name="com.tubeflow.app.ui.search.SearchFragment"
+        android:label="@string/nav_search" />
+    <fragment
+        android:id="@+id/nav_shorts"
+        android:name="com.tubeflow.app.ui.shorts.ShortsFragment"
+        android:label="@string/nav_shorts" />
+    <fragment
+        android:id="@+id/nav_downloads"
+        android:name="com.tubeflow.app.ui.downloads.DownloadsFragment"
+        android:label="@string/nav_downloads" />
+    <fragment
+        android:id="@+id/nav_history"
+        android:name="com.tubeflow.app.ui.history.HistoryFragment"
+        android:label="@string/nav_history" />
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.tubeflow.app.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings">
+        <action
+            android:id="@+id/action_nav_settings_to_nav_settings_category"
+            app:destination="@id/nav_settings_category" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_settings_category"
+        android:name="com.tubeflow.app.ui.settings.SettingsCategoryFragment"
+        android:label="@string/nav_settings">
+        <argument
+            android:name="category"
+            app:argType="string" />
+    </fragment>
+</navigation>

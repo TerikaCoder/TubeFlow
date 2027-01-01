@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TubeFlow</string>
+    <string name="playback_channel_name">TubeFlow playback</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_shorts">Shorts</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_title">TubeFlow</string>
+    <string name="home_subtitle">Picked from what you watch and search</string>
+    <string name="home_continue_title">Continue watching</string>
+    <string name="home_refresh_cd">Refresh recommendations</string>
+    <string name="home_loading">Finding videos for you…</string>
+    <string name="home_error_title">Couldn’t load recommendations</string>
+    <string name="home_error_desc">Check your connection and try again.</string>
+    <string name="home_retry">Retry</string>
+    <string name="home_empty_title">Nothing to watch yet</string>
+    <string name="home_empty_desc">Search for something or update your fallback query in Settings.</string>
+
+    <string name="home_feed_help_cd">How recommendations work</string>
+    <string name="home_recommendation_title">How recommendations work</string>
+    <string name="home_recommendation_info">Your feed is built from the videos you recently watched and the things you recently searched for. Each source contributes related videos so the list stays varied. If you have no activity yet, TubeFlow uses your fallback search query from Settings. Pull down or tap refresh to update the feed.</string>
+    <string name="home_loading_more">Loading more videos…</string>
+    <string name="home_all_caught_up">You’re all caught up</string>
+
+    <!-- Search -->
+    <string name="search_title">Search</string>
+    <string name="search_hint">Search or paste a link</string>
+    <string name="search_button">Search</string>
+    <string name="search_recent_title">Recent searches</string>
+    <string name="search_suggestions_title">Suggestions</string>
+    <string name="search_clear_history">Clear all</string>
+    <string name="search_empty_hint">Search YouTube or paste a video, Shorts, playlist or channel link.</string>
+    <string name="search_no_history">Your recent searches will appear here.</string>
+    <string name="search_loading">Searching YouTube…</string>
+    <string name="search_retry">Retry</string>
+    <string name="search_loading_more">Loading more results…</string>
+    <string name="search_all_loaded">End of results</string>
+
+    <!-- Shorts -->
+    <string name="shorts_title">Shorts</string>
+    <string name="shorts_loading">Loading Shorts…</string>
+    <string name="shorts_empty">No Shorts found right now. Pull again in a moment.</string>
+    <string name="shorts_retry">Try again</string>
+
+    <!-- Channel -->
+    <string name="channel_title">Channel</string>
+    <string name="channel_avatar_cd">Channel avatar</string>
+    <string name="channel_videos_title">Videos</string>
+    <string name="channel_loading">Loading channel…</string>
+    <string name="channel_loading_more">Loading more videos…</string>
+    <string name="channel_all_loaded">All channel videos loaded</string>
+    <string name="channel_no_videos">This channel has no videos to show right now.</string>
+
+    <!-- Downloads / offline player -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_subtitle">Saved offline in Android/media/com.tubeflow.app/video</string>
+    <string name="downloads_empty_title">No downloads yet</string>
+    <string name="downloads_empty_desc">Play a video and tap Download to save it for offline viewing or listening. Downloaded videos play straight from this device.</string>
+    <string name="downloads_section_active">Downloading</string>
+    <string name="downloads_section_saved">Saved offline</string>
+    <string name="downloads_delete_title">Delete download?</string>
+    <string name="downloads_delete_message">Remove “%1$s” and its files from this device?</string>
+    <string name="downloads_delete_confirm">Delete</string>
+
+    <!-- Download controls -->
+    <string name="download_button">Download</string>
+    <string name="download_cancel">Cancel download</string>
+    <string name="download_delete">Delete download</string>
+    <string name="download_dialog_title">Download for offline</string>
+    <string name="download_started">Download started: %1$s</string>
+    <string name="download_unavailable">Download options are not available yet. Wait for the video to finish loading.</string>
+    <string name="download_already">Already downloaded. Open the Downloads tab to play it offline.</string>
+    <string name="download_complete">Downloaded %1$s · %2$s to Downloads</string>
+    <string name="download_waiting">Waiting to start…</string>
+    <string name="download_starting">Starting…</string>
+    <string name="download_failed">Download failed.</string>
+    <string name="download_audio_option">Audio only · %1$s</string>
+    <string name="download_video_option">%1$s · %2$s</string>
+    <string name="download_missing">This download is no longer available. Remove it from Downloads.</string>
+
+    <!-- Mini player -->
+    <string name="mini_player_expand">Open player</string>
+    <string name="mini_player_play">Resume playback</string>
+    <string name="mini_player_pause">Pause playback</string>
+    <string name="mini_player_swipe_hint">Swipe down to stop</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_clear_all">Clear all</string>
+    <string name="history_empty_title">No watch history yet</string>
+    <string name="history_empty_desc">Videos you play will show up here so you can pick up where you left off.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_engine_title">Extraction engine</string>
+    <string name="settings_engine_desc">Real yt-dlp runs on-device through the embedded Python runtime. DRM-protected and restricted content is never bypassed.</string>
+    <string name="settings_refresh_status">Refresh status</string>
+    <string name="settings_playback_title">Playback</string>
+    <string name="settings_quality_hint">Default video quality</string>
+    <string name="settings_audio_only">Start in audio-only mode (audio only, no video)</string>
+    <string name="settings_home_title">Home feed</string>
+    <string name="settings_home_desc">Fallback query used when you have no watch or search history yet. Home recommendations are built from your recent activity.</string>
+    <string name="settings_home_hint">Fallback search query</string>
+    <string name="settings_home_save">Save query</string>
+    <string name="settings_cookies_title">Cookies</string>
+    <string name="settings_cookies_desc">Import a Netscape-format cookies.txt exported from your browser to access content you are entitled to view. Cookies stay private in this app and are never logged or displayed.</string>
+    <string name="settings_import_cookies">Import cookies.txt</string>
+    <string name="settings_remove_cookies">Remove cookies</string>
+    <string name="settings_playback_summary">Default quality and audio-only playback</string>
+    <string name="settings_home_summary">Fallback search query for Home recommendations</string>
+    <string name="settings_engine_summary">Embedded yt-dlp engine and runtime status</string>
+    <string name="settings_cookies_summary">Import or remove a cookies.txt file</string>
+    <string name="settings_credits_title">Credits</string>
+    <string name="settings_credits_summary">App info, version and developer credits</string>
+    <string name="settings_appearance_title">Appearance</string>
+    <string name="settings_appearance_summary">Theme color, light/dark mode and blurred background</string>
+    <string name="settings_about_title">About TubeFlow</string>
+    <string name="settings_about_desc">TubeFlow uses real yt-dlp extraction inside the app and Media3 ExoPlayer for progressive, HLS, DASH and audio-only playback. DRM-protected, private, members-only and age-restricted content is not bypassed. History, search history and playback progress are stored on this device with Room.</string>
+
+    <!-- Credits -->
+    <string name="credits_app_version">Version %1$s</string>
+    <string name="credits_developer_section">Developer</string>
+    <string name="credits_github_avatar_cd">GitHub avatar</string>
+    <string name="credits_loading_profile">Loading GitHub profile…</string>
+    <string name="credits_profile_error">Couldn’t load the GitHub profile. Tap to retry.</string>
+    <string name="credits_social_links">Social links</string>
+    <string name="credits_fallback_name">TerikaCoder</string>
+    <string name="credits_fallback_username">@terikacoder</string>
+    <string name="credits_repos_followers">%1$d public repositories · %2$d followers</string>
+    <string name="credits_purpose_title">What is TubeFlow for?</string>
+    <string name="credits_purpose_body">TubeFlow is a personal Android client for watching and downloading public YouTube videos, Shorts, channels and playlists. It runs the real yt-dlp extraction engine on your device with Media3 ExoPlayer for progressive, HLS, DASH and audio-only playback. Watch progress, search history, playlists and offline downloads stay on this device. TubeFlow is an independent project and is not affiliated with, endorsed by or sponsored by YouTube or Google. Only access content you are allowed to view and follow applicable laws and terms of service.</string>
+    <string name="credits_safety_title">Safety, privacy and viruses</string>
+    <string name="credits_safety_body">Does TubeFlow contain a virus? No. TubeFlow is built from standard Android libraries, Kotlin/Java code and an embedded Python yt-dlp runtime. It contains no ads, analytics or telemetry, and does not collect or upload your personal data. Internet access is used only to load the videos, thumbnails and public GitHub profile that you request. History, settings, cookies and downloaded media stay on this device. The app does not bypass DRM, private, members-only or age-restricted content. As with any sideloaded APK, only install builds from a source you trust.</string>
+    <string name="credits_permissions_title">Permissions used</string>
+    <string name="credits_permissions_body">Internet and network state: fetch videos, thumbnails and the public GitHub profile shown above. Notifications: show download and playback status. Foreground media playback and wake lock: keep audio playing with the screen off. No location, contacts, microphone or camera access is requested.</string>
+    <string name="credits_stack_title">Built with</string>
+    <string name="credits_stack_body">yt-dlp · yt-dlp-ejs · Python (Chaquopy) · AndroidX · Material 3 · Media3 ExoPlayer · Coil · Room · Kotlin and Coroutines. Open-source components remain under their respective licenses.</string>
+
+    <!-- Appearance -->
+    <string name="appearance_theme_mode_title">Theme mode</string>
+    <string name="appearance_theme_mode_desc">Choose light, dark, or follow the system setting.</string>
+    <string name="appearance_mode_system">System</string>
+    <string name="appearance_mode_light">Light</string>
+    <string name="appearance_mode_dark">Dark</string>
+    <string name="appearance_accent_title">Accent color</string>
+    <string name="appearance_accent_desc">Pick a Material 3 palette. On Android 12+ the full palette is generated from the selected seed color.</string>
+    <string name="appearance_accent_system">System wallpaper colors</string>
+    <string name="appearance_accent_system_note">Material You · uses your Android wallpaper palette (Android 12+)</string>
+    <string name="appearance_accent_system_unavailable">System wallpaper colors require Android 12 or newer.</string>
+    <string name="appearance_accent_presets">Preset colors</string>
+    <string name="appearance_accent_from_image">Choose color from image</string>
+    <string name="appearance_accent_image_desc">Extract a matching palette from any photo on this device.</string>
+    <string name="appearance_accent_image_active">Using a palette extracted from your image.</string>
+    <string name="appearance_accent_image_processing">Analyzing image…</string>
+    <string name="appearance_color_red">Red</string>
+    <string name="appearance_color_orange">Orange</string>
+    <string name="appearance_color_amber">Amber</string>
+    <string name="appearance_color_green">Green</string>
+    <string name="appearance_color_teal">Teal</string>
+    <string name="appearance_color_blue">Blue</string>
+    <string name="appearance_color_indigo">Indigo</string>
+    <string name="appearance_color_purple">Purple</string>
+    <string name="appearance_color_pink">Pink</string>
+    <string name="appearance_background_title">Background</string>
+    <string name="appearance_background_desc">Use a photo behind the app. Blur and a theme-tinted scrim keep text readable.</string>
+    <string name="appearance_background_none">No background image</string>
+    <string name="appearance_background_choose">Choose image</string>
+    <string name="appearance_background_change">Change image</string>
+    <string name="appearance_background_remove">Remove</string>
+    <string name="appearance_background_processing">Preparing image…</string>
+    <string name="appearance_background_active">Custom background image applied</string>
+    <string name="appearance_accent_image_ready">Image palette applied</string>
+    <string name="appearance_background_blur">Blur background</string>
+    <string name="appearance_background_blur_value">Blur strength · %1$d%%</string>
+    <string name="appearance_liquid_glass">Liquid glass</string>
+    <string name="appearance_liquid_glass_desc">Blur and refract the background behind cards and navigation. Cards fall back to boxes without a background image.</string>
+    <string name="appearance_reset">Reset appearance</string>
+    <string name="appearance_image_error">Could not read that image. Try another one.</string>
+
+    <!-- Read-only comments and likes -->
+    <string name="comments_title">Comments</string>
+    <string name="comments_top_sorted">Top comments · read-only</string>
+    <string name="comments_empty">No comments to show.</string>
+    <string name="comments_error">Could not load comments. Check your connection and try again.</string>
+    <string name="comments_retry">Retry</string>
+    <string name="comments_close">Close</string>
+    <string name="comments_section_title">Comments</string>
+    <string name="comments_loading">Loading comments…</string>
+    <string name="comments_count_summary">%1$s · read-only</string>
+    <string name="description_title">Description</string>
+    <string name="description_show_more">Show more...</string>
+    <string name="description_empty">No description.</string>
+    <string name="comment_preview_title">Comments</string>
+    <string name="comment_preview_view_all">View comments</string>
+    <string name="comment_preview_loading">Loading comment…</string>
+    <string name="comment_preview_error">Could not load comment. Tap to view comments.</string>
+    <string name="comment_preview_empty">No comments yet.</string>
+    <string name="comment_preview_tap">Tap to view comments</string>
+    <string name="link_open_error">No browser available to open this link.</string>
+    <string name="likes_unknown">Likes unavailable</string>
+    <string name="comments_unknown">Comments unavailable</string>
+
+    <!-- Player -->
+    <string name="player_now_playing">Now playing</string>
+    <string name="player_back_cd">Back</string>
+    <string name="player_audio_only_badge">Audio-only playback</string>
+    <string name="player_autoplay">Autoplay next video</string>
+    <string name="player_up_next">Up next</string>
+    <string name="player_retry">Retry</string>
+    <string name="player_fullscreen_enter">Enter fullscreen</string>
+    <string name="player_fullscreen_exit">Exit fullscreen</string>
+    <string name="player_minimize_cd">Minimize player</string>
+    <string name="player_offline_label">Offline playback</string>
+    <string name="video_thumbnail_cd">Video thumbnail</string>
+
+    <string-array name="quality_options">
+        <item>Auto (best up to 1080p)</item>
+        <item>2160p (4K)</item>
+        <item>1440p (QHD)</item>
+        <item>1080p (Full HD)</item>
+        <item>720p (HD)</item>
+        <item>480p</item>
+        <item>360p</item>
+        <item>240p</item>
+    </string-array>
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 dark color scheme generated from the TubeFlow red seed (#B3261E). -->
+    <color name="tf_primary">#FFFFB4AB</color>
+    <color name="tf_on_primary">#FF690005</color>
+    <color name="tf_primary_container">#FF93000A</color>
+    <color name="tf_on_primary_container">#FFFFDAD6</color>
+
+    <color name="tf_secondary">#FFE7BDB8</color>
+    <color name="tf_on_secondary">#FF442926</color>
+    <color name="tf_secondary_container">#FF5D3F3C</color>
+    <color name="tf_on_secondary_container">#FFFFDAD6</color>
+
+    <color name="tf_tertiary">#FF4CDADA</color>
+    <color name="tf_on_tertiary">#FF003737</color>
+    <color name="tf_tertiary_container">#FF004F4F</color>
+    <color name="tf_on_tertiary_container">#FF6FF7F6</color>
+
+    <color name="tf_error">#FFFFB4AB</color>
+    <color name="tf_on_error">#FF690005</color>
+    <color name="tf_error_container">#FF93000A</color>
+    <color name="tf_on_error_container">#FFFFDAD6</color>
+
+    <color name="tf_background">#FF181212</color>
+    <color name="tf_on_background">#FFF0DEDD</color>
+    <color name="tf_surface">#FF181212</color>
+    <color name="tf_on_surface">#FFF0DEDD</color>
+    <color name="tf_surface_variant">#FF534342</color>
+    <color name="tf_on_surface_variant">#FFD8C2BE</color>
+
+    <color name="tf_surface_dim">#FF181212</color>
+    <color name="tf_surface_bright">#FF403737</color>
+    <color name="tf_surface_container_lowest">#FF120D0D</color>
+    <color name="tf_surface_container_low">#FF201A1A</color>
+    <color name="tf_surface_container">#FF241C1C</color>
+    <color name="tf_surface_container_high">#FF2F2626</color>
+    <color name="tf_surface_container_highest">#FF3A3131</color>
+
+    <color name="tf_outline">#FFA08C89</color>
+    <color name="tf_outline_variant">#FF534342</color>
+
+    <color name="tf_inverse_surface">#FFF0DEDD</color>
+    <color name="tf_inverse_on_surface">#FF362F2E</color>
+    <color name="tf_inverse_primary">#FFB3261E</color>
+
+    <color name="tf_scrim">#FF000000</color>
+    <color name="tf_thumbnail_placeholder">#FFA08C89</color>
+    <color name="tf_hashtag">#FF8AB4F8</color>
+    <color name="tf_link">#FF8AB4F8</color>
+</resources>

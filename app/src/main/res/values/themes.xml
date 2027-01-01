@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TubeFlow" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Material 3 color roles (light/dark resolved from values + values-night). -->
+        <item name="colorPrimary">@color/tf_primary</item>
+        <item name="colorOnPrimary">@color/tf_on_primary</item>
+        <item name="colorPrimaryContainer">@color/tf_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/tf_on_primary_container</item>
+
+        <item name="colorSecondary">@color/tf_secondary</item>
+        <item name="colorOnSecondary">@color/tf_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/tf_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/tf_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/tf_tertiary</item>
+        <item name="colorOnTertiary">@color/tf_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/tf_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/tf_on_tertiary_container</item>
+
+        <item name="colorError">@color/tf_error</item>
+        <item name="colorOnError">@color/tf_on_error</item>
+        <item name="colorErrorContainer">@color/tf_error_container</item>
+        <item name="colorOnErrorContainer">@color/tf_on_error_container</item>
+
+        <item name="android:colorBackground">@color/tf_background</item>
+        <item name="colorOnBackground">@color/tf_on_background</item>
+        <item name="colorSurface">@color/tf_surface</item>
+        <item name="colorOnSurface">@color/tf_on_surface</item>
+        <item name="colorSurfaceVariant">@color/tf_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/tf_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/tf_surface_dim</item>
+        <item name="colorSurfaceBright">@color/tf_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/tf_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/tf_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/tf_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/tf_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/tf_surface_container_highest</item>
+
+        <item name="colorOutline">@color/tf_outline</item>
+        <item name="colorOutlineVariant">@color/tf_outline_variant</item>
+
+        <item name="colorSurfaceInverse">@color/tf_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/tf_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/tf_inverse_primary</item>
+
+        <item name="android:windowBackground">@color/tf_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:textColorPrimary">@color/tf_on_surface</item>
+        <item name="android:textColorSecondary">@color/tf_on_surface_variant</item>
+        <item name="android:textColorHint">@color/tf_on_surface_variant</item>
+        <item name="android:windowActivityTransitions">true</item>
+    </style>
+
+    <!-- Player window: root content stays opaque, but the window is translucent so the
+         activity underneath is visible while the player shrinks back into the mini pill. -->
+    <style name="Theme.TubeFlow.Translucent" parent="Theme.TubeFlow">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <!-- Typography roles layered on the Material 3 type scale. -->
+    <style name="TextAppearance.TubeFlow.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.TubeFlow.SectionSubtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.TubeFlow.Overline" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <!-- Shape tokens. -->
+    <style name="ShapeAppearance.TubeFlow.Thumbnail" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.TubeFlow.ExtraLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <!-- Glass-style cards: no fill color so the blurred app background shows through,
+         with a thin outline for definition. -->
+    <style name="Widget.TubeFlow.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.TubeFlow.Card.Thumb" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Input fields. -->
+    <style name="Widget.TubeFlow.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <style name="Widget.TubeFlow.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <!-- Bottom navigation bar (M3: surface-container + secondary-container indicator). -->
+    <style name="Widget.TubeFlow.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.TubeFlow.NavIndicator</item>
+        <item name="itemIconTint">@color/bottom_nav_icon_color</item>
+        <item name="itemTextColor">@color/bottom_nav_text_color</item>
+        <item name="labelVisibilityMode">unlabeled</item>
+        <item name="elevation">0dp</item>
+        <item name="itemPaddingTop">0dp</item>
+        <item name="itemPaddingBottom">0dp</item>
+        <item name="itemIconSize">22dp</item>
+        <item name="android:minHeight">0dp</item>
+    </style>
+
+    <style name="Widget.TubeFlow.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">?attr/colorSecondaryContainer</item>
+        <item name="android:width">44dp</item>
+        <item name="android:height">26dp</item>
+    </style>
+</resources>
