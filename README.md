@@ -1,163 +1,197 @@
-<h1 align="center">TubeFlow</h1>
+<div align="center">
 
-TubeFlow is a simple Android client for watching, streaming and downloading public YouTube videos, Shorts, channels and playlists. It runs **yt-dlp** extraction engine on-device through an embedded Python runtime and plays media with **AndroidX Media3 ExoPlayer**. The UI is built with Kotlin, XML Views and Material 3 (no Jetpack Compose).
+# TubeFlow
 
-> TubeFlow is an independent project and is not affiliated with, endorsed by or sponsored by YouTube or Google. There's no **"Sign in"** option for this app.
+**A private, on-device YouTube experience for Android**
 
----
+Watch, search, download, and listen to public YouTube content from a clean Material 3 interface.
+
+[Features](#features) · [Screenshots](#screenshots) · [Build](#build) · [Privacy](#privacy) · [Architecture](#architecture)
+
+![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white)
+![License](https://img.shields.io/badge/License-Check%20repository-blue)
+![Platform](https://img.shields.io/badge/ABI-arm64--v8a-000000)
+
+</div>
+
+> [!NOTE]
+> TubeFlow is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube or Google.
+
+## Why TubeFlow
+
+TubeFlow uses a local `yt-dlp` engine and Android-native playback instead of sending browsing activity through a TubeFlow account or analytics service.
+
+- No account or sign-in flow
+- No analytics or telemetry
+- No server-side TubeFlow backend
+- Local history, playlists, settings, and downloads
+- Real-time on-device media extraction
 
 ## Features
 
-- **Home feed** — recommendations built from recent watch history and search history, with a configurable fallback search query, pull-to-refresh and on-device feed caching.
-- **Continue watching** — recently played videos with accurated saved playback progress.
-- **Search** — YouTube search, suggestions, recent-search history, and direct handling of pasted video, Shorts, playlist and channel links.
-- **Shorts**(*BETA*) — dedicated vertical Shorts feed using real yt-dlp extraction (Shorts are excluded from the mini player).
-- **Player** — Media3 ExoPlayer playback for progressive, HLS, DASH and audio-only streams; quality selection, audio-only mode, autoplay, fullscreen, Up Next, description, like/comment counts and read-only comments sheet.
-- **Channel pages** — channel header and paginated channel videos.
-- **Offline downloads** — download video or audio-only files to `/storage/emulated/0/Android/media/com.tubeflow.app/video`, with progress, cancel/delete, and offline playback from the Downloads tab.
-- **History** — watch history stored locally in Room.
-- **Playlists** — local playlist storage.
-- **Mini player** — floating pill player above the navigation bar with play/pause, open player and swipe-down-to-stop.
-- **Background media playback** — foreground `MediaSessionService` with notification controls and wake lock.
-- **Appearance**
-  - System / Light / Dark theme modes.
-  - Material 3 accent palettes: presets, Material You wallpaper colors (Android 12+), or palette extracted from an image.
-  - Custom app background photo with optional full-screen blur and theme-tinted scrim.
-  - **Liquid glass**(WIP) — glass cards and floating navigation use a RenderNode/RenderEffect + AGSL shader pipeline (frosted blur, 1.5× saturation, rim displacement bulge with chromatic fringe, tint gradient and rim highlight). Cards are glass only when a background image is applied and Liquid glass is enabled; otherwise they fall back to outlined boxes. The navigation bar stays glass, with a draggable selected-tab lens that follows the finger at 80% catch-up speed and drops onto the nearest tab on release.
-- **Settings categories** — Appearance, Playback, Home feed, Extraction engine, Cookies and Credits.
-- **Cookie support**(*OPTIONAL*) — import/remove a Netscape-format (for example `cookies.txt`) for content you are entitled to view. Cookies and request headers are never logged, or displayed.
-- **No ads, analytics or telemetry.**: Because yt-dlp extract the exactly video stream, so there's **no ads**. This application's source code has exactly **NO** line showing the data users search going somewhere except yt-dlp uses it to load recommendation and search results.
+| | Feature | Details |
+| --- | --- | --- |
+| 🏠 | **Personal home feed** | Recommendations based on local watch and search history, configurable fallback search, pull-to-refresh, and feed caching |
+| 🔍 | **Powerful search** | Suggestions, recent history, direct video, Shorts, playlist, and channel links |
+| ▶️ | **Modern player** | Media3 ExoPlayer with progressive, HLS, DASH, audio-only, quality selection, Up Next, fullscreen, and autoplay |
+| 🎬 | **Shorts** | Dedicated beta vertical feed powered by `yt-dlp` extraction |
+| 📺 | **Channels** | Channel details and paginated video feeds |
+| 💬 | **Comments** | Read-only comments view with channel and engagement details |
+| ⏯️ | **Continue watching** | Local history with saved playback progress |
+| 📥 | **Offline downloads** | Video or audio-only downloads with progress, cancellation, deletion, and offline playback |
+| 📚 | **Local playlists** | Organize saved videos entirely on-device |
+| 🎧 | **Background playback** | Media session controls and foreground playback service |
+| 🎨 | **Appearance** | System, light, and dark themes, custom palettes, wallpaper colors, and custom backgrounds |
+| 🍪 | **Optional cookies** | Import a Netscape-format cookie file for content you are entitled to access |
 
----
+## Screenshots
+
+Screenshots are not currently included in this repository.
 
 ## Tech Stack
 
 | Area | Technology |
 | --- | --- |
-| Language | Kotlin 2.x, Coroutines, Kotlinx Serialization |
+| Language | Kotlin 2.5, Kotlin Coroutines, Kotlinx Serialization |
 | UI | XML Views, Material 3, Navigation Component, RecyclerView, ViewPager2 |
-| Media | AndroidX Media3 ExoPlayer (progressive, HLS, DASH, session, UI) |
+| Media | AndroidX Media3 ExoPlayer and MediaSession |
 | Images | Coil 3 |
-| Local storage | Room 2.8, SharedPreferences |
-| Extraction | Embedded Python 3.14 via Chaquopy 17.2 |
-| Extractors | `yt-dlp==2026.12.12`, `yt-dlp-ejs==0.9.0`, `certifi`(will update if it's outdated) |
-| Build | Gradle 9.6.0 wrapper, Android Gradle Plugin 9.5.3, KSP 2.3.16 |
-| SDK | compileSdk/targetSdk 36, minSdk 24, Java 21 toolchain |
-| ABI | `arm64-v8a` only |
+| Local data | Room 2.8, SharedPreferences |
+| Extraction | Embedded Python 3.14 through Chaquopy 17.2 |
+| Extractors | `yt-dlp 2026.12.12`, `yt-dlp-ejs 0.9.0`, and `certifi` |
+| Build | Gradle 9.6, Android Gradle Plugin 9.5.3, KSP 2.3.16 |
+| SDK | `minSdk 24`, `targetSdk 36`, `compileSdk 36`, Java 21 |
 | Package | `com.tubeflow.app` |
-
-yt-dlp and yt-dlp-ejs run on-device. No need to add something else.
-
----
-
-## Architecture
-
-Layered structure under `app/src/main/java/com/tubeflow/app/`:
-
-- **`domain/`** — models (`VideoInfo`, `Channel`, `CommentInfo`, `PlaylistInfo`, `MediaSource`, …), repository interfaces, use cases and URL utilities.
-- **`data/`**
-  - `extraction/` — `YtDlpClient`, `PythonExecutor`, `FormatSelector`, bridge DTOs and the Kotlin side of the Chaquopy bridge.
-  - `repository/` — video, history, playlist, search-history and search-suggestion repository implementations.
-  - `database/` — Room database, entities and DAOs.
-  - `settings/` — app settings, appearance, cookie store, home feed cache, image palette/background storage.
-  - `github/` — public GitHub profile fetcher for Credits.
-- **`playback/`** — `PlaybackManager`, `PlaybackService`, playback payload/state and Media3 media-source factory.
-- **`download/`** — offline download manager and models.
-- **`ui/`** — activities, fragments, adapters/view models (Home, Search, Shorts, Channel, Player, Downloads, History, Settings, Appearance) and custom widgets:
-  - `GlassCardView.kt` — glass cards + `GlassBackdropStore` background bitmap/scrim/appearance state.
-  - `LiquidGlassHost.kt` — live backdrop RenderNode for the navigation glass.
-  - `LiquidNavBar.kt` — draggable tab lens and drop-to-tab selection.
-- **`python/tubeflow_bridge.py`** — Python entry points that call yt-dlp and return structured JSON (`{"ok": true, "data": ...}` / `{"ok": false, "error": ...}`). Errors are sanitized; cookies and headers are never logged.
-- **Room schema** — `app/schemas/`.
-
----
 
 ## Requirements
 
-- **JDK 21**
-- **Android SDK Platform 36** and matching build-tools
-- Android device/emulator with **arm64-v8a**, Android 7.0+ (API 24+); liquid glass effects require Android 12+ (blur/RenderEffect) and AGSL on Android 13+ for the full shader rim refraction
-- **Python 3.14** with pip for Chaquopy at the path configured in `app/build.gradle.kts`:
-  ```kotlin
-  buildPython("/home/$USERS/tools/py314/bin/python3")
-  ```
-  Change this path to your local Python 3.14 install before building on your machine.
-- Gradle wrapper downloads Gradle 9.6.0 automatically.
-- A `local.properties` file with `sdk.dir=/path/to/Android/Sdk` (gitignored).
+- JDK 21
+- Android SDK Platform 36
+- Android 7.0 or newer
+- An `arm64-v8a` device or emulator
+- Python 3.14 available to Chaquopy
+- A valid `local.properties` file with `sdk.dir`
 
-Example environment setup:
+## Build
+
+### 1. Configure Android SDK
+
+Create `local.properties` in the repository root:
+
+```properties
+sdk.dir=/path/to/Android/Sdk
+```
+
+Set your JDK and Android environment variables:
 
 ```bash
 export JAVA_HOME=/path/to/jdk21
-export PATH="$JAVA_HOME/bin:$PATH"
 export ANDROID_HOME=/path/to/Android/Sdk
+export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
----
+### 2. Configure Python
 
-## Build & Run
+Update `buildPython(...)` in `app/build.gradle.kts` to use a Python 3.14 interpreter on your machine:
 
-Debug build:
+```kotlin
+buildPython("/absolute/path/to/python3")
+```
+
+### 3. Build and install
+
+**Debug APK**
 
 ```bash
 ./gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Release build (minified + resource-shrunk, signed with the local release key):
+**Release APK**
 
 ```bash
 ./gradlew :app:assembleRelease
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-The release APK is written to:
+The release build uses a local keystore when `keystore/keystore.properties` and the referenced keystore exist. Otherwise, Gradle uses the debug signing configuration.
 
-```
-app/build/outputs/apk/release/app-release.apk
-```
+Both builds enable R8 code minification and resource shrinking.
 
-Both debug and release builds enable R8 minification and resource shrinking. If your machine has limited RAM, limit Gradle/Kotlin daemon memory, for example:
+### Limited-memory build
 
 ```bash
 ./gradlew :app:assembleRelease --no-daemon --max-workers=1 \
   -Dorg.gradle.jvmargs="-Xmx1g -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8"
 ```
 
----
-
 ## Permissions
 
-- `INTERNET`, `ACCESS_NETWORK_STATE` — fetch videos, thumbnails, metadata and the public GitHub profile.
-- `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK` — background audio/video playback with the screen off.
-- `POST_NOTIFICATIONS` — playback/download notifications on Android 13+.
+| Permission | Purpose |
+| --- | --- |
+| `INTERNET` | Fetch metadata, streams, thumbnails, and public GitHub credit data |
+| `ACCESS_NETWORK_STATE` | Detect network availability |
+| `FOREGROUND_SERVICE` | Keep media playback active |
+| `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Identify the foreground media service |
+| `WAKE_LOCK` | Keep playback running when the screen is off |
+| `POST_NOTIFICATIONS` | Display playback and download notifications on Android 13+ |
 
-No location, contacts, camera or microphone permissions are requested.
+TubeFlow does not request location, contacts, camera, or microphone permissions.
 
----
+## Privacy
 
-## Privacy & Restrictions
+- Playback history, search history, playlists, settings, cookies, and downloads are stored locally.
+- TubeFlow has no account system or analytics/telemetry integration.
+- Requests are made to YouTube and supporting media services for app functionality.
+- Cookie files are optional and may contain sensitive login information.
+- Import cookies only for content and accounts you are authorized to access.
+- Cookie values and request headers are not written to application logs or exposed in the UI.
+- Download location:
 
-- History, search history, playback progress, playlists, settings, cookies and downloads stay on-device.
-- Cookies are **OPTIONAL** and no needs to import. So *don't* import it in unless you can't access any videos.
-- Content that requires access you do not have is rejected with an explanatory error.
-- Downloads and playback depend on the source content being publicly accessible and on yt-dlp/youtube support; failures are surfaced as structured errors.
+```text
+/storage/emulated/0/Android/media/com.tubeflow.app/video
+```
 
----
+## Architecture
 
-## Disclaimer
+```text
+app/src/main/java/com/tubeflow/app/
+├── domain/          # Models, repository contracts, use cases, URL utilities
+├── data/
+│   ├── extraction/  # yt-dlp client, Python bridge, format selection
+│   ├── repository/  # Video, history, playlist, and search repositories
+│   ├── database/    # Room database, entities, and DAOs
+│   ├── settings/    # Preferences, cookies, cache, and appearance storage
+│   └── github/      # Public credits profile fetcher
+├── playback/        # ExoPlayer manager, media source factory, session service
+├── download/        # Offline download manager and models
+└── ui/              # Activities, fragments, view models, adapters, and widgets
+```
 
-- **Short** is a beta feature, it's useless, this one in the future will be delete or keep with improvement, so stay patient for update.
+The Python bridge in `app/src/main/python/tubeflow_bridge.py` calls `yt-dlp` and returns structured JSON:
 
----
+```json
+{"ok": true, "data": "..."}
+```
+
+Failures return a sanitized `{"ok": false, "error": "..."}` response. Room schemas are stored in `app/schemas/`.
+
+## Compatibility Notes
+
+- Liquid glass visual effects require an Android 12+ device for blur and RenderEffect support.
+- The full AGSL shader effects require Android 13+.
+- Shorts are a beta feature and may be incomplete or change in a future release.
+- Downloads and playback depend on source availability and the current `yt-dlp`/YouTube compatibility.
 
 ## Third-Party Components
 
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [yt-dlp-ejs](https://github.com/yt-dlp/yt-dlp-ejs)
-- Chaquopy Python for Android
-- AndroidX, Material Components for Android, Navigation, Room, Lifecycle
-- AndroidX Media3 ExoPlayer
-- Coil image loader
-- Kotlin, Kotlinx Coroutines and Kotlinx Serialization
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp)
+- [yt-dlp-ejs](https://github.com/yt-dlp/yt-dlp-ejs)
+- [Chaquopy](https://chaquo.com/chaquopy/)
+- [AndroidX Media3](https://developer.android.com/media/media3)
+- [AndroidX Room](https://developer.android.com/training/data-storage/room)
+- [Coil](https://coil-kt.github.io/coil/)
+- [Material Components for Android](https://github.com/material-components/material-components-android)
 
-All third-party components remain under their respective licenses.
+Third-party components remain under their respective licenses.
