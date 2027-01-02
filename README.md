@@ -45,9 +45,9 @@ TubeFlow uses a local `yt-dlp` engine and Android-native playback instead of sen
 | 🎨 | **Appearance** | System, light, and dark themes, custom palettes, wallpaper colors, and custom backgrounds |
 | 🍪 | **Optional cookies** | Import a Netscape-format cookie file for content you are entitled to access |
 
-## Screenshots
+## Preview
 
-Screenshots are not currently included in this repository.
+Coming soon...
 
 ## Tech Stack
 
