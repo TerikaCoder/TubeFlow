@@ -10,13 +10,15 @@ Watch, search, download, and listen to public YouTube content from a clean Mater
 
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/ABI-arm64--v8a-000000)
 
 </div>
 
 > [!NOTE]
 > TubeFlow is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube or Google.
+>
+> The current version is licensed under PolyForm Noncommercial 1.0.0. Earlier versions published under MIT remain available under their original license.
 
 ## Why TubeFlow
 
