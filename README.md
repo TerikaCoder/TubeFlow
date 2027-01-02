@@ -10,7 +10,7 @@ Watch, search, download, and listen to public YouTube content from a clean Mater
 
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white)
-![License](https://img.shields.io/badge/License-Check%20repository-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/ABI-arm64--v8a-000000)
 
 </div>
