@@ -1,8 +1,8 @@
-# TubeFlow
+<h1 align="center">TubeFlow</h1>
 
-TubeFlow is a simple Android client for watching, streaming and downloading public YouTube videos, Shorts, channels and playlists. It runs the real **yt-dlp** extraction engine on-device through an embedded Python runtime and plays media with **AndroidX Media3 ExoPlayer**. The UI is built with Kotlin, XML Views and Material 3 (no Jetpack Compose).
+TubeFlow is a simple Android client for watching, streaming and downloading public YouTube videos, Shorts, channels and playlists. It runs **yt-dlp** extraction engine on-device through an embedded Python runtime and plays media with **AndroidX Media3 ExoPlayer**. The UI is built with Kotlin, XML Views and Material 3 (no Jetpack Compose).
 
-> TubeFlow is an independent project and is not affiliated with, endorsed by or sponsored by YouTube or Google. There's no **"Sign in"** button.
+> TubeFlow is an independent project and is not affiliated with, endorsed by or sponsored by YouTube or Google. There's no **"Sign in"** option for this app.
 
 ---
 
@@ -14,7 +14,7 @@ TubeFlow is a simple Android client for watching, streaming and downloading publ
 - **Shorts**(*BETA*) — dedicated vertical Shorts feed using real yt-dlp extraction (Shorts are excluded from the mini player).
 - **Player** — Media3 ExoPlayer playback for progressive, HLS, DASH and audio-only streams; quality selection, audio-only mode, autoplay, fullscreen, Up Next, description, like/comment counts and read-only comments sheet.
 - **Channel pages** — channel header and paginated channel videos.
-- **Offline downloads** — download video or audio-only files to `Android/media/com.tubeflow.app/video`, with progress, cancel/delete, and offline playback from the Downloads tab.
+- **Offline downloads** — download video or audio-only files to `/storage/emulated/0/Android/media/com.tubeflow.app/video`, with progress, cancel/delete, and offline playback from the Downloads tab.
 - **History** — watch history stored locally in Room.
 - **Playlists** — local playlist storage.
 - **Mini player** — floating pill player above the navigation bar with play/pause, open player and swipe-down-to-stop.
@@ -23,11 +23,10 @@ TubeFlow is a simple Android client for watching, streaming and downloading publ
   - System / Light / Dark theme modes.
   - Material 3 accent palettes: presets, Material You wallpaper colors (Android 12+), or palette extracted from an image.
   - Custom app background photo with optional full-screen blur and theme-tinted scrim.
-  - **Liquid glass UI** — glass cards and floating navigation use a RenderNode/RenderEffect + AGSL shader pipeline (frosted blur, 1.5× saturation, rim displacement bulge with chromatic fringe, tint gradient and rim highlight). Cards are glass only when a background image is applied and Liquid glass is enabled; otherwise they fall back to outlined boxes. The navigation bar stays glass, with a draggable selected-tab lens that follows the finger at 80% catch-up speed and drops onto the nearest tab on release.
+  - **Liquid glass**(WIP) — glass cards and floating navigation use a RenderNode/RenderEffect + AGSL shader pipeline (frosted blur, 1.5× saturation, rim displacement bulge with chromatic fringe, tint gradient and rim highlight). Cards are glass only when a background image is applied and Liquid glass is enabled; otherwise they fall back to outlined boxes. The navigation bar stays glass, with a draggable selected-tab lens that follows the finger at 80% catch-up speed and drops onto the nearest tab on release.
 - **Settings categories** — Appearance, Playback, Home feed, Extraction engine, Cookies and Credits.
 - **Cookie support**(*OPTIONAL*) — import/remove a Netscape-format (for example `cookies.txt`) for content you are entitled to view. Cookies and request headers are never logged, or displayed.
-- **Credits** — GitHub profile/social links loaded from a public GitHub profile.
-- **No ads, analytics or telemetry.**: Because yt-dlp extract the exactly video stream, so there's **no ads**. This application's source code has exactly **NO** line showing the data users search going somewhere except yt-dlp uses it to load recommendation for users.
+- **No ads, analytics or telemetry.**: Because yt-dlp extract the exactly video stream, so there's **no ads**. This application's source code has exactly **NO** line showing the data users search going somewhere except yt-dlp uses it to load recommendation and search results.
 
 ---
 
@@ -41,7 +40,7 @@ TubeFlow is a simple Android client for watching, streaming and downloading publ
 | Images | Coil 3 |
 | Local storage | Room 2.8, SharedPreferences |
 | Extraction | Embedded Python 3.14 via Chaquopy 17.2 |
-| Extractors | `yt-dlp==2026.12.12`, `yt-dlp-ejs==0.9.0`, `certifi` |
+| Extractors | `yt-dlp==2026.12.12`, `yt-dlp-ejs==0.9.0`, `certifi`(will update if it's outdated) |
 | Build | Gradle 9.6.0 wrapper, Android Gradle Plugin 9.5.3, KSP 2.3.16 |
 | SDK | compileSdk/targetSdk 36, minSdk 24, Java 21 toolchain |
 | ABI | `arm64-v8a` only |
@@ -82,7 +81,7 @@ Layered structure under `app/src/main/java/com/tubeflow/app/`:
   ```kotlin
   buildPython("/home/$USERS/tools/py314/bin/python3")
   ```
-  Change this path to your local Python 3.14 install before building on another machine.
+  Change this path to your local Python 3.14 install before building on your machine.
 - Gradle wrapper downloads Gradle 9.6.0 automatically.
 - A `local.properties` file with `sdk.dir=/path/to/Android/Sdk` (gitignored).
 
@@ -127,48 +126,6 @@ Both debug and release builds enable R8 minification and resource shrinking. If 
 
 ---
 
-## Release Signing
-
-A random RSA 4096 release key was generated locally and is stored outside version control:
-
-```
-keystore/tubeflow-release.jks
-keystore/keystore.properties
-```
-
-- Alias: `tubeflow`
-- Password: randomly generated and stored only in `keystore/keystore.properties`
-- Validity: 10,000 days
-- Signature: SHA384withRSA
-
-`app/build.gradle.kts` loads `keystore/keystore.properties` at build time. If both files are present, `assembleRelease` signs with this release key; if they are missing (for example in a fresh clone), release falls back to the debug signing config so the project still builds. The `keystore/` directory, `*.jks`, `*.keystore` and `keystore.properties` are listed in `.gitignore` so the private key and passwords are not pushed.
-
-To create your own release key on another machine:
-
-```bash
-mkdir -p keystore
-keytool -genkeypair -v -keystore keystore/tubeflow-release.jks \
-  -alias tubeflow -keyalg RSA -keysize 4096 -validity 10000 \
-  -storepass "YOUR_RANDOM_PASSWORD" -keypass "YOUR_RANDOM_PASSWORD" \
-  -dname "CN=TubeFlow, OU=Release, O=TubeFlow, L=Unknown, ST=Unknown, C=US"
-
-cat > keystore/keystore.properties <<'PROPS'
-storeFile=keystore/tubeflow-release.jks
-storePassword=YOUR_RANDOM_PASSWORD
-keyAlias=tubeflow
-keyPassword=YOUR_RANDOM_PASSWORD
-PROPS
-chmod 600 keystore/tubeflow-release.jks keystore/keystore.properties
-```
-
-Verify a built APK with Android build-tools:
-
-```bash
-apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
-```
-
----
-
 ## Permissions
 
 - `INTERNET`, `ACCESS_NETWORK_STATE` — fetch videos, thumbnails, metadata and the public GitHub profile.
@@ -182,15 +139,15 @@ No location, contacts, camera or microphone permissions are requested.
 ## Privacy & Restrictions
 
 - History, search history, playback progress, playlists, settings, cookies and downloads stay on-device.
-- Cookies are **OPTIONAL** and no needs to import. So don't import in unless you can't access any videos.
+- Cookies are **OPTIONAL** and no needs to import. So *don't* import it in unless you can't access any videos.
 - Content that requires access you do not have is rejected with an explanatory error.
 - Downloads and playback depend on the source content being publicly accessible and on yt-dlp/youtube support; failures are surfaced as structured errors.
 
 ---
 
-## Warning
+## Disclaimer
 
-- **Short**, which is beta, and useless, this one in the future will be delete or keep with improvement, so stay patient for update
+- **Short** is a beta feature, it's useless, this one in the future will be delete or keep with improvement, so stay patient for update.
 
 ---
 
